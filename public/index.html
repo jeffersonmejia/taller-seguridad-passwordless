@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131d">
+  <title>Clave Cero — Laboratorio WebAuthn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ink: '#07131d', panel: '#0d1d29', line: '#203440', mint: '#a4f0c4', muted: '#8296a2' }, fontFamily: { sans: ['DM Sans', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'], mono: ['DM Mono', 'monospace'] } } } };
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/webauthn-browser.js" defer></script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body class="bg-ink text-slate-100 font-sans min-h-screen">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pt-6">
+    <nav class="flex items-center justify-between border-b border-line/80 pb-5">
+      <a href="#top" class="flex items-center gap-3 no-underline text-white"><span class="brand-mark">C<span>0</span></span><span class="font-display font-semibold tracking-tight">clave cero</span></a>
+      <div class="hidden md:flex items-center gap-8 text-xs text-slate-400"><a href="#lab" class="hover:text-mint">Laboratorio</a><a href="#protocol" class="hover:text-mint">Protocolo</a><a href="#policy" class="hover:text-mint">Zero Trust</a></div>
+      <div class="flex items-center gap-2 text-xs font-mono text-slate-400"><span class="live-dot"></span><span id="server-status">conectando</span></div>
+    </nav>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+    <section class="hero-grid py-16 lg:py-24">
+      <div class="max-w-3xl">
+        <div class="eyebrow"><span class="eyebrow-line"></span> LABORATORIO INTERACTIVO · FIDO2 / WEBAUTHN</div>
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-[-.055em] mt-6">Tu identidad.<br><span class="text-mint">Sin secretos.</span></h1>
+        <p class="mt-7 text-base lg:text-lg leading-7 text-slate-400 max-w-xl">Una demostración práctica de autenticación con passkeys y autorización Zero Trust. Tus datos biométricos nunca salen del dispositivo.</p>
+        <div class="mt-9 flex flex-wrap gap-3 text-xs font-mono"><span class="chip"><i>01</i> Claves asimétricas</span><span class="chip"><i>02</i> Firma de desafío</span><span class="chip"><i>03</i> Contexto dinámico</span></div>
+      </div>
+      <div class="hero-visual hidden lg:flex" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core"><div class="core-lock">⌑</div><span>ORIGEN<br>VERIFICADO</span></div><div class="orbit-node node-a">PK</div><div class="orbit-node node-b">✓</div><div class="orbit-node node-c">TLS</div><div class="orbit-label label-a">CLAVE PÚBLICA</div><div class="orbit-label label-b">LOCAL</div></div>
+    </section>
+
+    <section id="lab" class="grid lg:grid-cols-[1.05fr_.95fr] gap-5 pb-20 scroll-mt-8">
+      <article class="card auth-card">
+        <div class="card-head"><div><div class="section-index">01 / IDENTIDAD</div><h2 class="font-display text-2xl mt-2">Acceso passwordless</h2></div><span class="icon-badge">⌘</span></div>
+        <p class="text-sm leading-6 text-slate-400 mt-3 max-w-lg">Registra una passkey en tu dispositivo y úsala para probar una autenticación resistente al phishing.</p>
+        <form id="auth-form" class="mt-7">
+          <label for="username" class="field-label">IDENTIFICADOR DE USUARIO</label>
+          <div class="input-wrap mt-2"><span class="input-prefix">@</span><input id="username" name="username" type="text" autocomplete="username webauthn" minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]+" placeholder="ej. ana.segura" required><span class="input-hint">3–32</span></div>
+          <div class="grid sm:grid-cols-2 gap-3 mt-4"><button id="register-btn" type="button" class="btn btn-secondary"><span class="btn-icon">＋</span> Crear passkey</button><button id="login-btn" type="submit" class="btn btn-primary"><span class="btn-icon">↗</span> Iniciar sesión</button></div>
+        </form>
+        <div id="auth-message" class="message hidden" role="status" aria-live="polite"></div>
+        <div class="auth-foot"><span class="shield-icon">◇</span> La biometría se verifica dentro de tu autenticador.</div>
+      </article>
+
+      <article class="card policy-card" id="policy">
+        <div class="card-head"><div><div class="section-index">02 / POSTURA DE SEGURIDAD</div><h2 class="font-display text-2xl mt-2">Confianza contextual</h2></div><span class="icon-badge mint-icon">◎</span></div>
+        <p class="text-sm leading-6 text-slate-400 mt-3">Cada petición se evalúa según señales de contexto. Ajusta el simulador después de iniciar sesión.</p>
+        <div class="context-list mt-6">
+          <div class="context-row"><span class="context-icon">⌖</span><div class="context-copy"><b>IP de origen</b><small>Rango privado permitido</small></div><span id="ip-state" class="state-pill">localhost</span></div>
+          <div class="context-row"><span class="context-icon">◷</span><div class="context-copy"><b>Ventana horaria</b><small>07:00 — 22:00 local</small></div><span id="time-state" class="state-pill">evaluando</span></div>
+          <div class="context-row"><span class="context-icon">▣</span><div class="context-copy"><b>Dispositivo</b><small id="device-copy">Señal de postura simulada</small></div><span id="device-state" class="state-pill">confiable</span></div>
+        </div>
+        <div class="risk-meter-wrap mt-5"><div class="flex justify-between text-[10px] font-mono uppercase tracking-widest text-slate-500"><span>Índice de riesgo</span><span id="risk-label">bajo · 0/4</span></div><div class="risk-track mt-2"><span id="risk-fill"></span></div></div>
+      </article>
+    </section>
+
+    <section id="session-panel" class="hidden pb-20 scroll-mt-6">
+      <div class="session-banner"><div><div class="section-index">SESIÓN VERIFICADA</div><h2 class="font-display text-2xl mt-2">Hola, <span id="session-user" class="text-mint"></span></h2><p class="text-sm text-slate-400 mt-2">Identidad confirmada con tu passkey. La política sigue evaluando cada solicitud.</p></div><button id="logout-btn" class="btn btn-quiet">Cerrar sesión <span>↗</span></button></div>
+      <div class="grid md:grid-cols-3 gap-4 mt-4">
+        <article class="card compact-card md:col-span-1"><div class="section-index">SIMULADOR DE CONTEXTO</div><label class="field-label mt-5 block" for="device-sim">ESTADO DEL DISPOSITIVO</label><select id="device-sim" class="select mt-2"><option value="trusted">Confiable</option><option value="untrusted">No confiable</option></select><label class="field-label mt-4 block" for="ip-sim">IP DE ORIGEN SIMULADA</label><select id="ip-sim" class="select mt-2"><option value="127.0.0.1">127.0.0.1 · privada</option><option value="198.51.100.24">198.51.100.24 · externa</option></select><p class="text-xs leading-5 text-slate-500 mt-4">Los encabezados de simulación son controlados por el cliente. En producción, las señales deben venir de fuentes confiables.</p></article>
+        <article class="card compact-card md:col-span-2"><div class="flex items-start justify-between gap-4"><div><div class="section-index">RECURSO CLASIFICADO</div><h3 class="font-display text-xl mt-2">Expediente protegido</h3></div><span class="classification">SENSIBLE</span></div><p class="text-sm leading-6 text-slate-400 mt-3">Este contenido requiere una sesión válida y un contexto aceptable. Si cambia el contexto, el recurso exige reautenticación FIDO2.</p><button id="sensitive-btn" class="btn btn-primary mt-5">Solicitar acceso <span class="btn-icon">→</span></button><button id="reauth-btn" class="btn btn-secondary mt-5 hidden">Reverificar con passkey <span class="btn-icon">⌑</span></button><div id="resource-message" class="message hidden" role="status" aria-live="polite"></div><pre id="resource-data" class="resource-data hidden"></pre></article>
+      </div>
+    </section>
+
+    <section id="protocol" class="py-16 lg:py-20 border-t border-line scroll-mt-8">
+      <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-12">
+        <div><div class="section-index">03 / QUÉ OCURRE EN LA RED</div><h2 class="font-display text-3xl lg:text-4xl mt-3 leading-tight">El secreto no<br>abandona el equipo.</h2><p class="text-sm leading-6 text-slate-400 mt-5">WebAuthn nunca envía la huella ni la clave privada. El navegador entrega una respuesta firmada que el servidor puede verificar con la clave pública.</p><a class="text-mint text-sm inline-flex items-center gap-2 mt-5" href="/report.html">Abrir guía y reporte de laboratorio <span>↗</span></a></div>
+        <div class="protocol-steps">
+          <div class="protocol-step"><span class="step-num">01</span><div><b>Registro · crear par de claves</b><p>El autenticador crea la clave privada local y envía al servidor una credencial con clave pública.</p></div><span class="step-tag">PUBLIC KEY</span></div>
+          <div class="protocol-step"><span class="step-num">02</span><div><b>Desafío · valor aleatorio de un solo uso</b><p>El servidor genera un desafío impredecible y lo vincula a una ceremonia con vencimiento.</p></div><span class="step-tag">CHALLENGE</span></div>
+          <div class="protocol-step"><span class="step-num">03</span><div><b>Autenticación · firma criptográfica</b><p>El autenticador verifica localmente al usuario y firma el desafío con la clave privada.</p></div><span class="step-tag">SIGNATURE</span></div>
+          <div class="protocol-step"><span class="step-num">04</span><div><b>Verificación · origen + firma</b><p>El servidor comprueba desafío, origen, RP ID y firma usando la clave pública almacenada.</p></div><span class="step-tag">VERIFIED</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="relative z-10 border-t border-line"><div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex flex-col sm:flex-row gap-3 justify-between text-xs text-slate-500"><span>CLAVE CERO <span class="text-slate-700">/</span> TALLER DE SEGURIDAD</span><span>Hecho para aprender · WebAuthn + Zero Trust</span></div></footer>
+</body>
+</html>
