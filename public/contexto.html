@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7faf7">
+  <title>Contexto — Clave Cero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><script type="module" src="/shared/shell.js"></script><script type="module" src="/app.js"></script>
+</head>
+<body data-page="contexto">
+  <div class="app-layout"><aside id="site-sidebar" class="sidebar"></aside><main class="workspace">
+    <section class="page-heading"><h1>Contexto</h1></section>
+    <section class="context-page-grid">
+      <article class="panel"><div class="context-list context-list-page">
+        <div class="context-row"><svg class="context-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3v18m0-18C9 6 8 9 8 12s1 6 4 9m0-18c3 3 4 6 4 9s-1 6-4 9M4 8h16M4 16h16"/></svg><div class="context-copy"><b>IP</b></div><span id="ip-state" class="state-pill">—</span></div>
+        <div class="context-row"><svg class="context-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div class="context-copy"><b>Horario</b></div><span id="time-state" class="state-pill">—</span></div>
+        <div class="context-row"><svg class="context-icon" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 6h6m-5 12h4"/></svg><div class="context-copy"><b>Dispositivo</b></div><span id="device-state" class="state-pill">—</span></div>
+      </div><div class="risk-meter-wrap"><div class="risk-label-row"><span>RIESGO</span><span id="risk-label">—</span></div><div class="risk-track"><span id="risk-fill"></span></div><ul id="context-risks" class="context-risks"></ul></div></article>
+      <article class="panel context-controls"><label class="field-label" for="device-sim">DISPOSITIVO</label><select id="device-sim" class="select"><option value="trusted">Confiable</option><option value="untrusted">No confiable</option></select><label class="field-label second-label" for="ip-sim">IP</label><select id="ip-sim" class="select"><option value="127.0.0.1">127.0.0.1 · privada</option><option value="198.51.100.24">198.51.100.24 · externa</option></select><div id="context-message" class="message hidden" role="status" aria-live="polite"></div></article>
+    </section>
+  </main></div>
+</body>
+</html>

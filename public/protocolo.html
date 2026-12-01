@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7faf7">
+  <title>Protocolo — Clave Cero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><script type="module" src="/shared/shell.js"></script>
+</head>
+<body data-page="protocolo">
+  <div class="app-layout"><aside id="site-sidebar" class="sidebar"></aside><main class="workspace">
+    <section class="page-heading"><h1>Protocolo</h1></section>
+    <section class="protocol-page">
+      <article class="protocol-card"><span class="step-num">01</span><h2>Registro</h2><p><code>POST /api/register/options</code><code>POST /api/register/verify</code></p></article>
+      <article class="protocol-card"><span class="step-num">02</span><h2>Autenticación</h2><p><code>POST /api/login/options</code><code>POST /api/login/verify</code></p></article>
+      <article class="protocol-card"><span class="step-num">03</span><h2>Contexto</h2><p><code>GET /api/context</code><code>x-lab-client-ip</code><code>x-device-state</code></p></article>
+      <article class="protocol-card"><span class="step-num">04</span><h2>Acceso</h2><p><code>GET /api/sensitive</code></p></article>
+      <article class="protocol-card"><span class="step-num">05</span><h2>Reautenticación</h2><p><code>POST /api/reauth/options</code><code>POST /api/reauth/verify</code></p></article>
+    </section>
+  </main></div>
+</body>
+</html>

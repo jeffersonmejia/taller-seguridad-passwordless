@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7faf7">
+  <title>Passkey — Clave Cero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><script type="module" src="/shared/shell.js"></script><script src="/vendor/webauthn-browser.js" defer></script><script src="/app.js" type="module"></script>
+</head>
+<body data-page="passkey">
+  <div class="app-layout"><aside id="site-sidebar" class="sidebar"></aside><main class="workspace">
+    <section class="page-heading"><h1>Passkey</h1></section>
+    <section class="single-panel panel">
+      <form id="auth-form" class="auth-form">
+        <label for="username" class="field-label">USUARIO</label>
+        <div class="input-wrap"><span class="input-prefix">@</span><input id="username" name="username" type="text" autocomplete="username webauthn" minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]+" placeholder="usuario" required><span class="input-hint">3–32</span></div>
+        <div class="button-row"><button id="register-btn" type="button" class="btn btn-secondary"><svg class="button-icon" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14"/></svg>Crear passkey</button><button id="login-btn" type="submit" class="btn btn-primary">Iniciar sesión<svg class="button-icon" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      </form>
+      <div id="auth-message" class="message hidden" role="status" aria-live="polite"></div>
+    </section>
+  </main></div>
+</body>
+</html>

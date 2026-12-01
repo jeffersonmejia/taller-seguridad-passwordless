@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7faf7">
+  <title>Recurso — Clave Cero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><script type="module" src="/shared/shell.js"></script><script src="/vendor/webauthn-browser.js" defer></script><script src="/app.js" type="module"></script>
+</head>
+<body data-page="recurso">
+  <div class="app-layout"><aside id="site-sidebar" class="sidebar"></aside><main class="workspace">
+    <section class="page-heading"><h1>Recurso</h1></section>
+    <section class="resource-page">
+      <div id="resource-session" class="session-banner hidden"><svg class="session-mark" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6"/></svg><div class="session-copy"><h3 id="session-user"></h3><span class="session-state">ACTIVA</span></div><button id="logout-btn" class="btn btn-quiet">Salir</button></div>
+      <div id="resource-login-required" class="panel hidden"><a class="btn btn-primary" href="/passkey.html">Iniciar sesión</a></div>
+      <article id="resource-panel" class="panel resource-panel hidden">
+        <h2>Expediente</h2>
+        <div class="resource-actions"><button id="sensitive-btn" class="btn btn-primary">Actualizar<svg class="button-icon" viewBox="0 0 24 24" fill="none"><path d="M20 7v5h-5M4 17v-5h5m-4 0a7 7 0 0 1 12-4l3 4M4 12l3 4a7 7 0 0 0 12-4"/></svg></button><button id="reauth-btn" class="btn btn-secondary hidden">Verificar passkey<svg class="button-icon" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="15" r="4"/><path d="m11 12 7-7 3 3-2 2-2-2-2 2-3 3"/></svg></button></div>
+        <div id="resource-message" class="message hidden" role="status" aria-live="polite"></div><div id="resource-data" class="resource-data hidden"></div>
+      </article>
+    </section>
+  </main></div>
+</body>
+</html>

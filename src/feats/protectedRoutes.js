@@ -10,6 +10,8 @@ const requireCurrentContext = requireTrustedContext(evaluateContext, contextKey)
 
 router.get('/status', (_req, res) => res.json({ ready: true, rpID: config.rpID, userCount: users.count() }));
 
+router.get('/context', (req, res) => res.json({ context: evaluateContext(req) }));
+
 router.get('/me', requireCurrentContext, (req, res) => res.json({
   username: req.user.username,
   context: req.context,
@@ -18,9 +20,13 @@ router.get('/me', requireCurrentContext, (req, res) => res.json({
 }));
 
 router.get('/sensitive', requireCurrentContext, (req, res) => res.json({
-  title: 'Expediente protegido',
-  content: 'Este recurso solo se entrega después de verificar la identidad y evaluar el contexto de la solicitud.',
-  classification: 'SENSIBLE',
+  title: 'Expediente 001',
+  classification: 'CONFIDENCIAL',
+  fields: [
+    { label: 'Titular', value: req.user.username },
+    { label: 'Estado', value: 'Activo' },
+    { label: 'Área', value: 'Operaciones' },
+  ],
   context: req.context,
   servedAt: isoNow(),
 }));

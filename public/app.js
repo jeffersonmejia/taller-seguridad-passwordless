@@ -1,15 +1,22 @@
 import { bindAuthentication } from './feats/auth.js';
-import { $ } from './shared/api.js';
 import { bindContextSimulator } from './feats/context.js';
-import { bindSession, restoreSession, showSession } from './feats/session.js';
+import { bindSession, restoreSession } from './feats/session.js';
+import { bindResources, requestResource } from './feats/resource.js';
 
-bindSession();
-bindAuthentication(showSession);
-bindContextSimulator(() => !$('session-panel').classList.contains('hidden'));
+const page = document.body.dataset.page;
 
-try {
-  await restoreSession();
-} catch {
-  $('server-status').textContent = 'servidor no disponible';
-  $('server-status').classList.add('text-rose-300');
+if (page === 'passkey') {
+  bindAuthentication(() => window.location.assign('/recurso.html'));
+}
+
+if (page === 'contexto') {
+  await bindContextSimulator();
+}
+
+if (page === 'recurso') {
+  bindSession();
+  bindResources();
+  const session = await restoreSession();
+  if (!session) document.getElementById('resource-login-required').classList.remove('hidden');
+  else if (!session.needsReauthentication) await requestResource();
 }

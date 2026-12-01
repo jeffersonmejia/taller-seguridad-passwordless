@@ -14,10 +14,13 @@ export async function api(url, options = {}) {
 
 export const post = (url, body = {}, headers = {}) => api(url, { method: 'POST', body: JSON.stringify(body), headers });
 export const getWithHeaders = (url, headers = {}) => api(url, { headers });
-export const currentContextHeaders = () => ({
-  'x-device-state': $('device-sim')?.value || 'trusted',
-  'x-lab-client-ip': $('ip-sim')?.value || '127.0.0.1',
-});
+export const currentContextHeaders = () => {
+  const saved = JSON.parse(localStorage.getItem('clave-cero-context') ?? '{}');
+  return {
+    'x-device-state': $('device-sim')?.value ?? saved.device ?? 'trusted',
+    'x-lab-client-ip': $('ip-sim')?.value ?? saved.ip ?? '127.0.0.1',
+  };
+};
 
 export function showMessage(element, message, kind = 'info') {
   element.textContent = message;

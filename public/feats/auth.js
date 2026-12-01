@@ -1,6 +1,7 @@
-import { startAuthentication, startRegistration } from '/vendor/webauthn-browser.js';
-import { $, post, showMessage, hideMessage } from '../shared/api.js';
+import { $, post, showMessage, hideMessage, currentContextHeaders } from '../shared/api.js';
 import { updateContext } from './context.js';
+
+const { startAuthentication, startRegistration } = window.SimpleWebAuthnBrowser;
 
 function supported() {
   if (window.PublicKeyCredential && navigator.credentials) return true;
@@ -33,10 +34,7 @@ export function bindAuthentication(onLogin) {
       supported();
       const options = await post('/api/login/options', { username });
       const credential = await startAuthentication({ optionsJSON: options });
-      const result = await post('/api/login/verify', { username, credential }, {
-        'x-device-state': $('device-sim').value,
-        'x-lab-client-ip': $('ip-sim').value,
-      });
+      const result = await post('/api/login/verify', { username, credential }, currentContextHeaders());
       hideMessage(message);
       onLogin(username, result.context);
     } catch (error) {
